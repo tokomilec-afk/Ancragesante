@@ -64,20 +64,20 @@
     border-bottom:1px solid rgba(255,255,255,0.15);
   }
   .nav-inner{
-    max-width:var(--maxw);margin:0 auto;padding:16px 24px;
+    max-width:var(--maxw);margin:0 auto;padding:9px 24px;
     display:flex;align-items:center;justify-content:space-between;
   }
   .logo{
-    font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;
-    display:flex;align-items:center;gap:10px;color:#fff;
+    font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;
+    display:flex;align-items:center;gap:8px;color:#fff;
   }
-  .logo-mark{flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.15));}
+  .logo-mark{flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.15));width:24px;height:21px;}
   .logo-word{
     font-family:'Fraunces',serif;
     font-optical-sizing:auto;
     font-style:italic;
     font-weight:600;
-    font-size:1.5rem;
+    font-size:1.2rem;
     letter-spacing:-0.02em;
     background:linear-gradient(100deg,#fff 0%,#ffe1b0 50%,#fff 100%);
     background-size:200% auto;
@@ -99,16 +99,16 @@
   }
   nav.links > li > a:hover{background:rgba(255,255,255,0.08);color:#fff;}
   .nav-toggle{
-    display:flex;flex-direction:column;justify-content:center;gap:5px;
-    background:none;border:none;cursor:pointer;padding:6px;
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+    background:none;border:none;cursor:pointer;padding:4px;
   }
   .nav-toggle span{
-    display:block;width:26px;height:2px;border-radius:2px;background:#fff;
+    display:block;width:22px;height:2px;border-radius:2px;background:#fff;
     transition:transform .25s ease, opacity .2s ease;
   }
-  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
   .nav-toggle.open span:nth-child(2){opacity:0;}
-  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
 
   @media (min-width:761px){
     nav.links{left:auto;right:24px;width:240px;border-radius:0 0 14px 14px;}
@@ -663,7 +663,7 @@
       <p>Une sélection d'ouvrages du domaine public sur la philosophie, la résilience et le calme intérieur, disponibles gratuitement sur Gutenberg et Wikisource.</p>
     </div>
     <div class="book-grid" id="bookGrid"></div>
-    <p class="book-note">Tous ces titres sont dans le domaine public et téléchargeables légalement et gratuitement. Les liens ouvrent la page de recherche de la bibliothèque numérique correspondante.</p>
+    <p class="book-note">Tous ces titres sont dans le domaine public. Chaque lien ouvre directement le texte intégral et gratuit sur Wikisource, la bibliothèque numérique libre.</p>
   </div>
 </section>
 
@@ -686,7 +686,7 @@
       <div class="news-card news-skeleton"></div>
       <div class="news-card news-skeleton"></div>
     </div>
-    <p class="book-note" id="newsNote">Contenu fourni par des flux publics et actualisé automatiquement toutes les 5 minutes.</p>
+    <p class="book-note" id="newsNote">Photos réelles d'événements sportifs, fournies par Wikimedia Commons et actualisées automatiquement toutes les 5 minutes.</p>
   </div>
 </section>
 
@@ -1112,16 +1112,14 @@ if(firebaseReady && db){
 
 /* ---------- BOOKS ---------- */
 const books = [
-  {title:"Pensées pour moi-même", author:"Marc Aurèle", tag:"Philosophie", desc:"Les réflexions stoïciennes d'un empereur sur le contrôle de soi et l'acceptation.", q:"Marc+Aurele+Pensees"},
-  {title:"Lettres à Lucilius", author:"Sénèque", tag:"Stoïcisme", desc:"Correspondance sur la maîtrise des émotions et la sérénité face à l'adversité.", q:"Seneque+Lettres+a+Lucilius"},
-  {title:"Manuel d'Épictète", author:"Épictète", tag:"Philosophie", desc:"Un guide court et direct sur ce qui dépend de nous et ce qui n'en dépend pas.", q:"Epictete+Manuel"},
-  {title:"Walden ou la vie dans les bois", author:"Henry D. Thoreau", tag:"Nature", desc:"Le récit d'une vie simplifiée, loin du bruit, au contact de la nature.", q:"Thoreau+Walden"},
-  {title:"Comme un homme pense", author:"James Allen", tag:"Développement", desc:"Un court essai classique sur le lien entre pensées et état intérieur.", q:"James+Allen+As+a+Man+Thinketh"},
-  {title:"L'Art d'avoir toujours raison", author:"Arthur Schopenhauer", tag:"Philosophie", desc:"Un texte sur les mécanismes de la dispute, utile pour prendre du recul.", q:"Schopenhauer+Art+d+avoir+raison"},
-  {title:"Le Portrait de Dorian Gray", author:"Oscar Wilde", tag:"Roman", desc:"Un roman sur l'image de soi, la vanité et les conséquences de nos choix.", q:"Oscar+Wilde+Dorian+Gray"},
-  {title:"Ainsi parlait Zarathoustra", author:"Friedrich Nietzsche", tag:"Philosophie", desc:"Une œuvre dense sur la volonté, le dépassement de soi et le sens.", q:"Nietzsche+Zarathoustra"},
-  {title:"De la brièveté de la vie", author:"Sénèque", tag:"Stoïcisme", desc:"Un essai sur la manière dont on gaspille ou on habite vraiment son temps.", q:"Seneque+Brievete+de+la+vie"},
-  {title:"Voyage au bout de la nuit (extraits libres)", author:"Domaine public partiel", tag:"Roman", desc:"Vérifiez la disponibilité selon les éditions ; alternative si indisponible : autres romans du domaine public.", q:"litterature+domaine+public+resilience"}
+  {title:"Pensées pour moi-même", author:"Marc Aurèle", tag:"Philosophie", desc:"Les réflexions stoïciennes d'un empereur sur le contrôle de soi et l'acceptation.", url:"https://fr.wikisource.org/wiki/Pens%C3%A9es_de_Marc-Aur%C3%A8le_(Couat)/Texte_entier"},
+  {title:"Lettres à Lucilius", author:"Sénèque", tag:"Stoïcisme", desc:"Correspondance sur la maîtrise des émotions et la sérénité face à l'adversité.", url:"https://fr.wikisource.org/wiki/Lettres_%C3%A0_Lucilius"},
+  {title:"Manuel d'Épictète", author:"Épictète", tag:"Philosophie", desc:"Un guide court et direct sur ce qui dépend de nous et ce qui n'en dépend pas.", url:"https://fr.wikisource.org/wiki/Manuel_d%E2%80%99%C3%89pict%C3%A8te_(trad._Guyau)/Texte_entier"},
+  {title:"De la brièveté de la vie", author:"Sénèque", tag:"Stoïcisme", desc:"Un essai sur la manière dont on gaspille ou on habite vraiment son temps.", url:"https://fr.wikisource.org/wiki/De_la_bri%C3%A8vet%C3%A9_de_la_vie"},
+  {title:"L'Art d'avoir toujours raison", author:"Arthur Schopenhauer", tag:"Philosophie", desc:"Un texte sur les mécanismes de la dispute, utile pour prendre du recul.", url:"https://fr.wikisource.org/wiki/L%E2%80%99Art_d%E2%80%99avoir_toujours_raison"},
+  {title:"Le Portrait de Dorian Gray", author:"Oscar Wilde", tag:"Roman", desc:"Un roman sur l'image de soi, la vanité et les conséquences de nos choix.", url:"https://fr.wikisource.org/wiki/Le_Portrait_de_Dorian_Gray"},
+  {title:"Ainsi parlait Zarathoustra", author:"Friedrich Nietzsche", tag:"Philosophie", desc:"Une œuvre dense sur la volonté, le dépassement de soi et le sens.", url:"https://fr.wikisource.org/wiki/Ainsi_parlait_Zarathoustra"},
+  {title:"Maximes", author:"La Rochefoucauld", tag:"Réflexions", desc:"De courtes maximes lucides, parfois dures, sur l'amour-propre et la nature humaine.", url:"https://fr.wikisource.org/wiki/Maximes"}
 ];
 const bookGrid = document.getElementById('bookGrid');
 books.forEach(b=>{
@@ -1132,17 +1130,28 @@ books.forEach(b=>{
     <h4>${b.title}</h4>
     <div class="author">${b.author}</div>
     <p class="desc">${b.desc}</p>
-    <a class="read" href="https://www.gutenberg.org/ebooks/search/?query=${b.q}" target="_blank" rel="noopener">Trouver le livre gratuit →</a>
+    <a class="read" href="${b.url}" target="_blank" rel="noopener">Lire gratuitement →</a>
   `;
   bookGrid.appendChild(card);
   addTilt(card);
 });
 
-/* ---------- ACTUALITÉS SPORTIVES ---------- */
+
+/* ---------- ACTUALITÉS SPORTIVES (vraies photos, via Wikimedia Commons) ---------- */
 const newsGrid = document.getElementById('newsGrid');
 const newsUpdated = document.getElementById('newsUpdated');
 const newsRefreshBtn = document.getElementById('newsRefresh');
 const newsNote = document.getElementById('newsNote');
+
+// Une catégorie de sport par carte : requête de recherche + étiquette affichée
+const sportQueries = [
+  {query:"ice hockey game NHL arena", tag:"Hockey"},
+  {query:"basketball game NBA arena", tag:"Basketball"},
+  {query:"soccer football match stadium", tag:"Soccer"},
+  {query:"american football game stadium", tag:"Football"},
+  {query:"tennis match tournament court", tag:"Tennis"},
+  {query:"marathon running race athletes", tag:"Athlétisme"}
+];
 
 const fallbackNews = [
   {title:"Ligue nationale de hockey : la course aux séries s'intensifie", tag:"Hockey", src:"seed/news-hockey-1/900/700"},
@@ -1153,10 +1162,40 @@ const fallbackNews = [
   {title:"Tennis : une remontée improbable en trois sets", tag:"Tennis", src:"seed/news-tennis-6/700/700"}
 ];
 
-function decodeEntities(str){
-  const el = document.createElement('textarea');
-  el.innerHTML = str;
-  return el.value;
+function cleanCommonsTitle(rawTitle){
+  return rawTitle
+    .replace(/^File:/i, '')
+    .replace(/\.(jpg|jpeg|png|webp)$/i, '')
+    .replace(/_/g, ' ')
+    .trim();
+}
+
+async function fetchCommonsPhoto(query, tag){
+  const endpoint = 'https://commons.wikimedia.org/w/api.php'
+    + '?action=query&generator=search&gsrnamespace=6&gsrlimit=6'
+    + '&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + query)
+    + '&prop=imageinfo&iiprop=url|size&iiurlwidth=900'
+    + '&format=json&origin=*';
+  const res = await fetch(endpoint);
+  if(!res.ok) throw new Error('commons network error');
+  const data = await res.json();
+  if(!data.query || !data.query.pages) return null;
+  const pages = Object.values(data.query.pages);
+  for(const page of pages){
+    const info = page.imageinfo && page.imageinfo[0];
+    if(!info) continue;
+    const url = info.thumburl || info.url;
+    if(!url) continue;
+    if(/\.svg$/i.test(url) || (info.width && info.width < 400)) continue;
+    return {
+      title: cleanCommonsTitle(page.title),
+      tag: tag,
+      img: url,
+      link: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(page.title),
+      sub: 'Photo : Wikimedia Commons'
+    };
+  }
+  return null;
 }
 
 function renderNews(items){
@@ -1193,26 +1232,11 @@ function renderFallback(){
 async function loadNews(){
   newsUpdated.textContent = 'Actualisation…';
   try{
-    const res = await fetch('https://www.reddit.com/r/sports/hot.json?limit=20');
-    if(!res.ok) throw new Error('network');
-    const data = await res.json();
-    const posts = data.data.children
-      .map(c=>c.data)
-      .filter(p => p.thumbnail && p.thumbnail.startsWith('http') && !p.over_18);
-    if(posts.length < 3) throw new Error('not enough posts');
-    const items = posts.slice(0,6).map(p=>{
-      let img = p.thumbnail;
-      if(p.preview && p.preview.images && p.preview.images[0]){
-        img = decodeEntities(p.preview.images[0].source.url);
-      }
-      return {
-        title: p.title,
-        tag: p.link_flair_text || 'Sport',
-        link: 'https://www.reddit.com' + p.permalink,
-        img: img,
-        sub: 'r/' + p.subreddit + ' · ' + p.num_comments + ' commentaires'
-      };
-    });
+    const results = await Promise.all(
+      sportQueries.map(sq => fetchCommonsPhoto(sq.query, sq.tag).catch(()=>null))
+    );
+    const items = results.filter(Boolean);
+    if(items.length < 3) throw new Error('not enough real photos found');
     renderNews(items);
     const now = new Date();
     newsUpdated.textContent = 'Mis à jour à ' + now.toLocaleTimeString('fr-CA', {hour:'2-digit', minute:'2-digit'});
